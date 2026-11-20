@@ -1,3 +1,7 @@
-<h1>All Categories</h1>
+@extends('layouts.main')
 
-<a href="{{ route('categories.create') }}">Add New Category</a>
+@section('content')
+
+    <h1>Categories</h1>
+
+@endsection

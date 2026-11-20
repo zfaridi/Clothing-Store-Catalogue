@@ -1,3 +1,7 @@
-<h1>All Brands</h1>
+@extends('layouts.main')
 
-<a href="{{ route('brands.create') }}">Add New Brand</a>
+@section('content')
+
+    <h1>Brands</h1>
+
+@endsection

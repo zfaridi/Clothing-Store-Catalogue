@@ -1,3 +1,9 @@
-<h1>All Products</h1>
+@extends('layouts.main')
 
-<a href="{{ route('products.create') }}">Add New Product</a>
+@section('content')
+
+    <h1>Products</h1>
+
+    <p>Welcome to the Clothing Store Catalogue.</p>
+
+@endsection
