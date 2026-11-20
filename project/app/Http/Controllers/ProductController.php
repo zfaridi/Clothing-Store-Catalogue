@@ -11,7 +11,7 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::all(); //Retrieves products from db
+        $products = Product::with(['brand', 'category'])->get();
 
         return view('products.index', compact('products'));
     }

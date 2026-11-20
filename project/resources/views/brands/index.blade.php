@@ -24,6 +24,7 @@
                 <tr>
                     <th>#</th>
                     <th>Name</th>
+                    <th>Description</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -33,6 +34,7 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $brand->name }}</td>
+                        <td>{{ $brand->description }}</td>
 
                         <td>
                             <a href="{{ route('brands.show', $brand->id) }}"
