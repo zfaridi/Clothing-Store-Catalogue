@@ -1,7 +1,51 @@
+
 @extends('layouts.main')
 
 @section('content')
 
-    <h1>Brands</h1>
+<div class="card">
+
+    <div class="card-header">
+        <div class="d-flex align-items-center">
+            <h2 class="mb-0">All Brands</h2>
+
+            <div class="ml-auto">
+                <a href="{{ route('brands.create') }}" class="btn btn-success">
+                    Add New
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach($brands as $index => $brand)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $brand->name }}</td>
+
+                        <td>
+                            <a href="{{ route('brands.show', $brand->id) }}"
+                               class="btn btn-sm btn-outline-info">
+                                Show
+                            </a>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+    </div>
+</div>
 
 @endsection
