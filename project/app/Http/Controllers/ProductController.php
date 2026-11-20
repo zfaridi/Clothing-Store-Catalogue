@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Brand;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -16,7 +18,10 @@ class ProductController extends Controller
 
     public function create()
     {
-        return view('products.create');
+        $brands = Brand::all();
+        $categories = Category::all();
+
+        return view('products.create', compact('brands', 'categories'));
     }
 
     public function show($id)
