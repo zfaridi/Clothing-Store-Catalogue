@@ -19,8 +19,9 @@ class BrandController extends Controller
         return view('brands.create');
     }
 
-    public function show($id)
+    public function show(string $id)
     {
-        return view('brands.show');
+        $brand = Brand::find($id);
+        return view('brands.show', compact('brand'));
     }
 }

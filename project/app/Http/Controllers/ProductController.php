@@ -24,8 +24,10 @@ class ProductController extends Controller
         return view('products.create', compact('brands', 'categories'));
     }
 
-    public function show($id)
+    public function show(string $id)
     {
-        return view('products.show');
+        $product = Product::with(['brand', 'category'])->find($id);
+
+        return view('products.show', compact('product'));
     }
 }
