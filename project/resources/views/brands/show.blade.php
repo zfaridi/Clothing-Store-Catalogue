@@ -1,3 +1,11 @@
-<h1>Brand Details</h1>
+@extends('layouts.main')
 
-<a href="{{ route('brands.index') }}">Back to Brands</a>
+@section('content')
+
+    <h1>Brand Details</h1>
+
+    <a href="{{ route('brands.index') }}" class="btn btn-secondary">
+        Back to Brands
+    </a>
+
+@endsection

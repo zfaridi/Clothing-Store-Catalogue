@@ -1,3 +1,11 @@
+@extends('layouts.main')
+
+@section('content')
+
 <h1>Create Product</h1>
 
-<a href="{{ route('products.index') }}">Back to Products</a>
+<a href="{{ route('products.index') }}" class="btn btn-secondary">
+    Back to Products
+</a>
+
+@endsection
