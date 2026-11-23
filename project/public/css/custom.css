@@ -1,0 +1,62 @@
+
+/* General Styling */
+
+body {
+    background-color: #F7F5F1;
+    color: #292824;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    color: #292824;
+    font-weight: 600;
+}
+
+/* Navbar */
+
+.navbar {
+    background-color: #292824;
+    padding: 20px 0;
+    border-bottom: 1px solid #4B4741;
+}
+
+.navbar-brand {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #E8DCCB !important;
+}
+
+.navbar-brand:hover {
+    color: #FFFFFF !important;
+}
+
+.navbar-nav .nav-link {
+    font-family: 'Inter', sans-serif;
+    color: #E8DCCB !important;
+    margin-left: 25px;
+    font-weight: 500;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #FFFFFF !important;
+}
+
+
+/* Show Buttons */
+
+.btn-outline-info {
+    color: #292824;
+    border-color: #292824;
+}
+
+.btn-outline-info:hover {
+    background-color: #292824;
+    border-color: #292824;
+    color: #E8DCCB;
+}
