@@ -39,6 +39,10 @@
                                class="btn btn-sm btn-outline-info">
                                 Show
                             </a>
+                            <a href="{{ route('brands.edit', $brand->id) }}"
+                            class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
                         </td>
                     </tr>
                 @endforeach

@@ -16,7 +16,8 @@ class BrandController extends Controller
 
     public function create()
     {
-        return view('brands.create');
+        $brand = new Brand();
+        return view('brands.create', compact('brand'));
     }
 
     public function show(string $id)
@@ -36,5 +37,21 @@ class BrandController extends Controller
 
         return redirect()->route('brands.index')->with('message', 'Brand has been added successfully!');
     }
+
+    function edit($id) {
+        $brand = Brand::find($id);
+        return view('brands.edit', compact('brand'));
+    }
+
+    function update($id, Request $request) {
+    $request->validate([
+        'name'=>'required|string|max:255',
+        'description'=>'nullable|string|max:1000'
+    ]);
+
+    $brand = Brand::find($id);
+    $brand->update($request->only(['name', 'description']));
+    return redirect()->route('brands.index')->with('message', 'Brand has been updated successfully!');
+}
 
 }

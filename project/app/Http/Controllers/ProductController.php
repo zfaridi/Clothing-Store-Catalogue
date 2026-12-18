@@ -18,10 +18,12 @@ class ProductController extends Controller
 
     public function create()
     {
-        $brands = Brand::all();
-        $categories = Category::all();
+        $product = new Product();
 
-        return view('products.create', compact('brands', 'categories'));
+        $brands = Brand::orderBy('name')->pluck('name', 'id')->prepend('Select Brand', '');
+        $categories = Category::orderBy('name')->pluck('name', 'id')->prepend('Select Category', '');
+
+        return view('products.create', compact('product', 'brands', 'categories'));
     }
 
     public function show(string $id)
@@ -53,4 +55,35 @@ class ProductController extends Controller
         return redirect()->route('products.index')
             ->with('message', 'Product has been added successfully!');
     }
+
+    function edit($id) {
+        $product = Product::find($id);
+        $brands = Brand::orderBy('name')->pluck('name', 'id')->prepend('Select Brand', '');
+        $categories = Category::orderBy('name')->pluck('name', 'id')->prepend('Select Category', '');
+        return view('products.edit', compact('brands', 'categories', 'product'));
+    }
+
+    function update($id, Request $request) {
+        $request->validate([
+            'name'=>'required|string|max:255',
+            'description'=>'nullable|string|max:1000',
+            'price'=>'required|numeric|min:0|max:999999.99|decimal:0,2',
+            'size'=>'required|string|max:255',
+            'image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'brand_id'=>'required|exists:brands,id',
+            'category_id'=>'required|exists:categories,id'
+        ]);
+
+        $product = Product::find($id);
+
+        $data = $request->only(['name', 'description', 'price', 'size', 'brand_id', 'category_id']);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        $product->update($data);
+        return redirect()->route('products.index')->with('message', 'Product has been updated successfully!');
+    }
+    
 }
