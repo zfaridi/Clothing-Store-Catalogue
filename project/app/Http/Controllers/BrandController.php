@@ -27,13 +27,14 @@ class BrandController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',
         ]);
 
-        return back()->withInput()->with('validation_status','Brand form passed validation. No record has been saved yet.'
-        );
+        Brand::create($validated);
+
+        return redirect()->route('brands.index')->with('message', 'Brand has been added successfully!');
     }
 
 }

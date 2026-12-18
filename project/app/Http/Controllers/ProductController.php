@@ -33,7 +33,7 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',
             'price' => 'required|numeric|decimal:0,2|min:0|max:999999.99',
@@ -43,7 +43,14 @@ class ProductController extends Controller
             'category_id' => 'required|integer|exists:categories,id',
         ]);
 
-        return back()->withInput()->with('validation_status', 'Product form passed validation. No record has been saved yet.'
-        );
+       if ($request->hasFile('image')) {
+        $validated['image'] = $request->file('image')
+            ->store('products', 'public');
+        }
+
+        Product::create($validated);
+
+        return redirect()->route('products.index')
+            ->with('message', 'Product has been added successfully!');
     }
 }

@@ -29,13 +29,14 @@ class CategoryController extends Controller
     
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',
         ]);
+    
+        Category::create($validated);
 
-        return back()->withInput()->with('validation_status','Category form passed validation. No record has been saved yet.'
-        );
+        return redirect()->route('categories.index')->with('message', 'Category has been added successfully!');
     }
 
 }
