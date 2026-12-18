@@ -55,6 +55,8 @@
                             class="btn-delete btn btn-sm btn-outline-danger">
                                 Delete
                             </a>
+                            
+                            @include('wishlist._button')
                         </td>
                     </tr>
                 @endforeach

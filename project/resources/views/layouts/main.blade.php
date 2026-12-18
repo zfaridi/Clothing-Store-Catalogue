@@ -38,6 +38,10 @@
                 <a class="nav-link" href="{{ route('categories.index') }}">
                     Categories
                 </a>
+
+                <a class="nav-link" href="{{ route('wishlist.index') }}">
+                    Wishlist ({{ count(session('wishlist', [])) }})
+                </a>
             </div>
 
         </div>

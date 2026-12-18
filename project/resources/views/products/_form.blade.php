@@ -62,7 +62,7 @@
 
     <input type="file" name="image" id="image"
         class="form-control-file @error('image') is-invalid @enderror"
-        accept="image/*">
+        accept="image/jpeg,image/png,image/webp">
 
     @error('image')
         <div class="invalid-feedback d-block">

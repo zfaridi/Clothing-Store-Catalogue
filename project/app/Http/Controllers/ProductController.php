@@ -110,8 +110,8 @@ class ProductController extends Controller
             'price'=>'required|numeric|min:0|max:999999.99|decimal:0,2',
             'size'=>'required|string|max:255',
             'image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'brand_id'=>'required|exists:brands,id',
-            'category_id'=>'required|exists:categories,id'
+            'brand_id'=>'required|integer|exists:brands,id',
+            'category_id'=>'required|integer|exists:categories,id'
         ]);
 
         $product = Product::find($id);

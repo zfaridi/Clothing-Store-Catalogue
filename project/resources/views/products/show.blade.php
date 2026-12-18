@@ -31,6 +31,8 @@
                  width="200">
         @endif
 
+        @include('wishlist._button')
+        
         <a href="{{ route('products.index') }}" class="btn btn-secondary">
             Back to Products
         </a>
