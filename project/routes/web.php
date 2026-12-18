@@ -22,17 +22,17 @@ Route::get('/', [ProductController::class, 'index']);
 // Products
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
-Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/products/{id}-{slug}', [ProductController::class, 'show'])->name('products.show');
 
 // Brands
 Route::get('/brands', [BrandController::class, 'index'])->name('brands.index');
 Route::get('/brands/create', [BrandController::class, 'create'])->name('brands.create');
-Route::get('/brands/{id}', [BrandController::class, 'show'])->name('brands.show');
+Route::get('/brands/{id}-{slug}', [BrandController::class, 'show'])->name('brands.show');
 
 // Categories
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
-Route::get('/categories/{id}', [CategoryController::class, 'show'])->name('categories.show');
+Route::get('/categories/{id}-{slug}', [CategoryController::class, 'show'])->name('categories.show');
 
 
 // Store new products

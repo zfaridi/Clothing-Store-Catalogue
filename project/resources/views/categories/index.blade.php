@@ -35,8 +35,8 @@
                         <td>{{ $category->name }}</td>
 
                         <td>
-                            <a href="{{ route('categories.show', $category->id) }}"
-                               class="btn btn-sm btn-outline-info">
+                            <a href="{{ route('categories.show', [$category->id, $category->slug]) }}"
+                            class="btn btn-sm btn-outline-info">
                                 Show
                             </a>
                             <a href="{{ route('categories.edit', $category->id) }}"

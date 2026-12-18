@@ -35,8 +35,8 @@
                         <td>{{ $brand->name }}</td>
 
                         <td>
-                            <a href="{{ route('brands.show', $brand->id) }}"
-                               class="btn btn-sm btn-outline-info">
+                            <a href="{{ route('brands.show', [$brand->id, $brand->slug]) }}"
+                            class="btn btn-sm btn-outline-info">
                                 Show
                             </a>
                             <a href="{{ route('brands.edit', $brand->id) }}"

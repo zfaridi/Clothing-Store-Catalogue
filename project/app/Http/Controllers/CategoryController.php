@@ -21,9 +21,13 @@ class CategoryController extends Controller
         return view('categories.create', compact('category'));
     }
 
-    public function show(string $id)
+    public function show($id, $slug)
     {
-        $category = Category::find($id);
+        $category = Category::findOrFail($id);
+
+        if ($slug !== $category->slug) {
+            return redirect()->route('categories.show', [$category->id, $category->slug], 301);
+        }
 
         return view('categories.show', compact('category'));
     }

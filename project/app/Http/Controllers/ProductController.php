@@ -62,9 +62,13 @@ class ProductController extends Controller
         return view('products.create', compact('product', 'brands', 'categories'));
     }
 
-    public function show(string $id)
+    public function show($id, $slug)
     {
-        $product = Product::with(['brand', 'category'])->find($id);
+        $product = Product::with(['brand', 'category'])->findOrFail($id);
+
+        if ($slug !== $product->slug) {
+            return redirect()->route('products.show', [$product->id, $product->slug], 301);
+        }
 
         return view('products.show', compact('product'));
     }

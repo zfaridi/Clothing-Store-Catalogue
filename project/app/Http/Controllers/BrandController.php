@@ -21,9 +21,14 @@ class BrandController extends Controller
         return view('brands.create', compact('brand'));
     }
 
-    public function show(string $id)
+    public function show($id, $slug)
     {
-        $brand = Brand::find($id);
+        $brand = Brand::findOrFail($id);
+
+        if ($slug !== $brand->slug) {
+            return redirect()->route('brands.show', [$brand->id, $brand->slug], 301);
+        }
+
         return view('brands.show', compact('brand'));
     }
 

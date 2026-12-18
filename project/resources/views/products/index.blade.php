@@ -20,7 +20,7 @@
     <div class="card-body">
 
         @include('products._filters')
-        
+
         <table class="table table-striped table-hover">
             <thead>
                 <tr>
@@ -43,8 +43,8 @@
                         <td>{{ $product->category->name }}</td>
 
                         <td>
-                            <a href="{{ route('products.show', $product->id) }}"
-                               class="btn btn-sm btn-outline-info">
+                            <a href="{{ route('products.show', [$product->id, $product->slug]) }}"
+                            class="btn btn-sm btn-outline-info">
                                 Show
                             </a>
                             <a href="{{ route('products.edit', $product->id) }}"
