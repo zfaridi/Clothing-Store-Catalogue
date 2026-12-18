@@ -44,6 +44,38 @@
                 </select>
             </div>
 
+            <div class="col-md-3">
+                <label for="sort">Sort By</label>
+
+                <select name="sort" id="sort" class="form-control">
+
+                    <option value="newest">
+                        Newest First
+                    </option>
+
+                    <option value="name_asc"
+                        {{ request('sort') == 'name_asc' ? 'selected' : '' }}>
+                        Name A-Z
+                    </option>
+
+                    <option value="name_desc"
+                        {{ request('sort') == 'name_desc' ? 'selected' : '' }}>
+                        Name Z-A
+                    </option>
+
+                    <option value="price_asc"
+                        {{ request('sort') == 'price_asc' ? 'selected' : '' }}>
+                        Price Low to High
+                    </option>
+
+                    <option value="price_desc"
+                        {{ request('sort') == 'price_desc' ? 'selected' : '' }}>
+                        Price High to Low
+                    </option>
+
+                </select>
+            </div>
+
             <div class="col-md-4 d-flex">
 
                 <button type="submit"
