@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -31,7 +32,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:categories,name',
             'description' => 'nullable|string|max:1000',
         ]);
     
@@ -46,13 +47,19 @@ class CategoryController extends Controller
     }
 
     function update($id, Request $request) {
-        $request->validate([
-            'name'=>'required|string|max:255',
-            'description'=>'nullable|string|max:1000'
+        $category = Category::findOrFail($id);
+
+    $validated = $request->validate([
+        'name' => [
+            'required',
+            'string',
+            'max:255',
+            Rule::unique('categories', 'name')->ignore($category),
+            ],
+            'description' => 'nullable|string|max:1000',
         ]);
 
-        $category = Category::find($id);
-        $category->update($request->only(['name', 'description']));
+        $category->update($validated);
         return redirect()->route('categories.index')->with('message', 'Category has been updated successfully!');
     }
 

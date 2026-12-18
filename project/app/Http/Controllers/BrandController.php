@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Brand;
+use Illuminate\Validation\Rule;
 
 class BrandController extends Controller
 {
@@ -29,7 +30,7 @@ class BrandController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:brands,name',
             'description' => 'nullable|string|max:1000',
         ]);
 
@@ -44,13 +45,19 @@ class BrandController extends Controller
     }
 
     function update($id, Request $request) {
-        $request->validate([
-            'name'=>'required|string|max:255',
-            'description'=>'nullable|string|max:1000'
+        $brand = Brand::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('brands', 'name')->ignore($brand),
+            ],
+            'description' => 'nullable|string|max:1000',
         ]);
 
-        $brand = Brand::find($id);
-        $brand->update($request->only(['name', 'description']));
+        $brand->update($validated);
         return redirect()->route('brands.index')->with('message', 'Brand has been updated successfully!');
     }
 
