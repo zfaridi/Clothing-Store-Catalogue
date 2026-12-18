@@ -25,10 +25,15 @@ class BrandController extends Controller
         return view('brands.show', compact('brand'));
     }
 
-    
     public function store(Request $request)
     {
-        return 'Brand form submitted successfully';
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string|max:1000',
+        ]);
+
+        return back()->withInput()->with('validation_status','Brand form passed validation. No record has been saved yet.'
+        );
     }
 
 }

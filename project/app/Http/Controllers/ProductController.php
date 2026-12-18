@@ -33,7 +33,17 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        //Temp
-        return 'Product form submitted successfully';
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string|max:1000',
+            'price' => 'required|numeric|decimal:0,2|min:0|max:999999.99',
+            'size' => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'brand_id' => 'required|integer|exists:brands,id',
+            'category_id' => 'required|integer|exists:categories,id',
+        ]);
+
+        return back()->withInput()->with('validation_status', 'Product form passed validation. No record has been saved yet.'
+        );
     }
 }
