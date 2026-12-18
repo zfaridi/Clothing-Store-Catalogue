@@ -49,12 +49,19 @@
                             class="btn btn-sm btn-outline-primary">
                                 Edit
                             </a>
+                            <a href="{{ route('products.destroy', $product->id) }}"
+                            class="btn-delete btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-
+        <form id="form-delete" method="POST" style="display: none">
+            @csrf
+            @method('DELETE')
+        </form>
     </div>
 </div>
 

@@ -59,3 +59,13 @@ Route::put('/brands/{id}', [BrandController::class, 'update'])->name('brands.upd
 // Edit and update categories
 Route::get('/categories/{id}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
 Route::put('/categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
+
+
+// Delete products
+Route::delete('/products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
+
+// Delete brands
+Route::delete('/brands/{id}', [BrandController::class, 'destroy'])->name('brands.destroy');
+
+// Delete categories
+Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');

@@ -86,4 +86,9 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('message', 'Product has been updated successfully!');
     }
     
+    function destroy($id) {
+        $product = Product::find($id);
+        $product->delete();
+        return back()->with('message', 'Product has been deleted successfully!');
+    }
 }

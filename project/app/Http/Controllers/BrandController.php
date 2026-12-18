@@ -44,14 +44,25 @@ class BrandController extends Controller
     }
 
     function update($id, Request $request) {
-    $request->validate([
-        'name'=>'required|string|max:255',
-        'description'=>'nullable|string|max:1000'
-    ]);
+        $request->validate([
+            'name'=>'required|string|max:255',
+            'description'=>'nullable|string|max:1000'
+        ]);
 
-    $brand = Brand::find($id);
-    $brand->update($request->only(['name', 'description']));
-    return redirect()->route('brands.index')->with('message', 'Brand has been updated successfully!');
-}
+        $brand = Brand::find($id);
+        $brand->update($request->only(['name', 'description']));
+        return redirect()->route('brands.index')->with('message', 'Brand has been updated successfully!');
+    }
+
+    function destroy($id) {
+        $brand = Brand::find($id);
+
+        if ($brand->products()->exists()) {
+            return back()->with('error', 'Cannot delete a brand that has products.');
+        }
+
+        $brand->delete();
+        return back()->with('message', 'Brand has been deleted successfully!');
+    }
 
 }

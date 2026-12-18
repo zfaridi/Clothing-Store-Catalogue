@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,15 +45,22 @@
 
     <!-- Page Content -->
     <div class="container mt-5">
-        
+
         @if(session('message'))
             <div class="alert alert-success">
                 {{ session('message') }}
             </div>
         @endif
 
+        @if(session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+
         @yield('content')
     </div>
 
+    <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

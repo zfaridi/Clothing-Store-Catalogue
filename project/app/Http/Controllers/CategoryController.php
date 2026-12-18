@@ -56,4 +56,15 @@ class CategoryController extends Controller
         return redirect()->route('categories.index')->with('message', 'Category has been updated successfully!');
     }
 
+    function destroy($id) {
+        $category = Category::find($id);
+
+        if ($category->products()->exists()) {
+            return back()->with('error', 'Cannot delete a category that has products.');
+        }
+
+        $category->delete();
+        return back()->with('message', 'Category has been deleted successfully!');
+    }
+
 }
