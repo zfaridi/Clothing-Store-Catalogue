@@ -9,11 +9,26 @@ use App\Models\Category;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::with(['brand', 'category'])->get();
+       $query = Product::with(['brand', 'category']);
 
-        return view('products.index', compact('products'));
+       //Filter by brand
+        if ($request->filled('brand_id')) {
+            $query->where('brand_id', $request->brand_id);
+        }
+
+        //fIlter by Category
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        $products = $query->get();
+
+        $brands = Brand::orderBy('name')->pluck('name', 'id');
+        $categories = Category::orderBy('name')->pluck('name', 'id');
+
+        return view('products.index', compact('products', 'brands', 'categories'));
     }
 
     public function create()

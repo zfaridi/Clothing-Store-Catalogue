@@ -19,6 +19,8 @@
 
     <div class="card-body">
 
+        @include('products._filters')
+        
         <table class="table table-striped table-hover">
             <thead>
                 <tr>
@@ -59,9 +61,9 @@
             </tbody>
         </table>
         <form id="form-delete" method="POST" style="display: none">
-            @csrf
-            @method('DELETE')
-        </form>
+        @csrf
+        @method('DELETE')
+    </form>
     </div>
 </div>
 
