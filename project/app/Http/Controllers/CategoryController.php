@@ -25,4 +25,11 @@ class CategoryController extends Controller
 
         return view('categories.show', compact('category'));
     }
+
+    
+    public function store(Request $request)
+    {
+        return 'Category form submitted successfully';
+    }
+
 }

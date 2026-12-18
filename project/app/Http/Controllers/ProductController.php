@@ -30,4 +30,10 @@ class ProductController extends Controller
 
         return view('products.show', compact('product'));
     }
+
+    public function store(Request $request)
+    {
+        //Temp
+        return 'Product form submitted successfully';
+    }
 }

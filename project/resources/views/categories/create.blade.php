@@ -10,7 +10,7 @@
 
     <div class="card-body">
 
-        <form action="#" method="POST">
+        <form action="{{ route('categories.store') }}" method="POST">
             @csrf
 
             <div class="form-group">

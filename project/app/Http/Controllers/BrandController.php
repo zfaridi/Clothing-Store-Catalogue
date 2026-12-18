@@ -24,4 +24,11 @@ class BrandController extends Controller
         $brand = Brand::find($id);
         return view('brands.show', compact('brand'));
     }
+
+    
+    public function store(Request $request)
+    {
+        return 'Brand form submitted successfully';
+    }
+
 }
